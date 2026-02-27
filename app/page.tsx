@@ -67,7 +67,7 @@ export default function Chat() {
         </header>
 
         {/* Messages */}
-        <ScrollArea className="flex-1">
+        <ScrollArea className="flex-1 overflow-y-auto">
           {messages.length === 0 ? (
             <EmptyState/>
           ) : (
@@ -132,7 +132,7 @@ export default function Chat() {
         </ScrollArea>
 
         {/* Input */}
-        <div className="shrink-0 border-t bg-background p-4 fixed bottom-0 left-0 right-0">
+        <div className="shrink-0 border-t bg-background p-4">
           <form onSubmit={handleSubmit} 
           className="max-w-3xl mx-auto space-y-2">
             <div className="relative flex items-end gap-2 rounded-xl 
