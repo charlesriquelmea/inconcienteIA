@@ -90,7 +90,7 @@ export default function Chat() {
       handleSubmit();
     }
   };
-
+chatbot-nine-alpha-62.vercel.app
   const handleSuggestion = (text: string) => {
     sendMessage({ text });
   };
