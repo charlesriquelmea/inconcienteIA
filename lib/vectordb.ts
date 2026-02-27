@@ -1,12 +1,10 @@
 import { Pool } from 'pg'
 
-// Conexión reutilizable a PostgreSQL
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: { rejectUnauthorized: false } // necesario para Supabase
+  ssl: { rejectUnauthorized: false }
 })
 
-// Guarda un chunk con su embedding en la base de datos
 export async function saveChunk({
   episodeId,
   content,
@@ -24,10 +22,10 @@ export async function saveChunk({
   )
 }
 
-// Busca los chunks más similares a un vector dado
 export async function retrieveChunks(
   queryEmbedding: number[],
-  topK: number = 8
+  topK: number = 8,
+  threshold: number = 0.3
 ): Promise<{ content: string; episodeId: string; similarity: number }[]> {
   const vectorStr = `[${queryEmbedding.join(',')}]`
 
@@ -37,10 +35,10 @@ export async function retrieveChunks(
        episode_id,
        1 - (embedding <=> $1::vector) AS similarity
      FROM chunks
-     WHERE 1 - (embedding <=> $1::vector) > 0.3
+     WHERE 1 - (embedding <=> $1::vector) > $3
      ORDER BY embedding <=> $1::vector
      LIMIT $2`,
-    [vectorStr, topK]
+    [vectorStr, topK, threshold]
   )
 
   return rows.map(r => ({
