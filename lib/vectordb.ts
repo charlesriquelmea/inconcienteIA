@@ -47,3 +47,14 @@ export async function retrieveChunks(
     similarity: r.similarity,
   }))
 }
+
+export async function getMessages(userId: string) {
+  const { rows } = await pool.query(
+    `SELECT role, content FROM messages
+     WHERE user_id = $1
+     ORDER BY created_at ASC
+     LIMIT 20`,
+    [userId]
+  )  
+  return rows
+}

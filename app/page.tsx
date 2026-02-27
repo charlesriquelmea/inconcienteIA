@@ -17,12 +17,40 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowUp, Bot, Sparkles } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
+type Message = { role: 'user' | 'assistant'; content: string }
+
+function getUserId(): string {
+  let userId = localStorage.getItem('tor_user_id')
+  if (!userId) {
+    userId = crypto.randomUUID()
+    localStorage.setItem('tor_user_id', userId)
+  }
+  return userId
+}
+
 export default function Chat() {
   const [input, setInput] = useState('');
   const { messages, sendMessage, status } = useChat();
+  const [mensajes, setMensajes] = useState<Message[]>([]);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const isLoading = status === 'streaming' || status === 'submitted';
+  const [userId, setUserId] = useState<string>('')
+
+  useEffect(() => {
+    const id = getUserId()
+    setUserId(id)
+
+    // Cargar historial desde Supabase
+    fetch(`/api/history?userId=${id}`)
+      .then(r => r.json())
+      .then(data => {
+        if (data.messages?.length > 0) {
+          setMensajes(data.messages)
+        }
+      })
+     
+  }, [])
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -68,12 +96,13 @@ export default function Chat() {
 
         {/* Messages */}
         <ScrollArea className="flex-1 overflow-y-auto">
-          {messages.length === 0 ? (
-            <EmptyState/>
+          {mensajes.length === 0 ? (
+            <EmptyState />
           ) : (
             <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
-              {messages.map(message => (
-                <div key={message.id} className="flex gap-3 group">
+              {mensajes.map((message,i) => (
+                <div key={i} className="flex gap-3 group">
+
                   <Avatar className="size-7 mt-0.5 shrink-0">
                     <AvatarFallback
                       className={cn(
@@ -92,16 +121,7 @@ export default function Chat() {
                       {message.role === 'user' ? 'Tu' : 'Asistente'}
                     </p>
                     <div className="text-sm leading-relaxed text-foreground">
-                      {message.parts.map((part, i) => {
-                        if (part.type === 'text') {
-                          return (
-                            <p key={`${message.id}-${i}`} className="whitespace-pre-wrap">
-                              {part.text}
-                            </p>
-                          );
-                        }
-                        return null;
-                      })}
+                      <p>{message.content}</p>
                     </div>
                   </div>
                 </div>
@@ -133,8 +153,8 @@ export default function Chat() {
 
         {/* Input */}
         <div className="shrink-0 border-t bg-background p-4">
-          <form onSubmit={handleSubmit} 
-          className="max-w-3xl mx-auto space-y-2">
+          <form onSubmit={handleSubmit}
+            className="max-w-3xl mx-auto space-y-2">
             <div className="relative flex items-end gap-2 rounded-xl 
             border bg-background shadow-sm px-4 py-3 focus-within:ring-1 focus-within:ring-ring">
               <Textarea
@@ -179,7 +199,7 @@ function EmptyState() {
       <div className="size-12 rounded-full bg-foreground text-background flex items-center justify-center mb-4">
         <Sparkles className="size-5" />
       </div>
-      <h1 className="text-2xl font-semibold mb-2">¿Que temas personales quieres tratar hoy?</h1>
+      <h1 className="text-2xl font-semibold mb-2">Agente TOR-Prosperidad: by Podcast Jean Guillaume Salles</h1>
       <p className="text-sm text-muted-foreground mb-8">Estoy aqui para ayudar</p>
 
       <Separator className="mb-6 max-w-xs w-full" />
