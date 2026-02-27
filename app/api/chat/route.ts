@@ -28,8 +28,10 @@ export async function POST(req: Request) {
       const queryEmbedding = embeddingResponse.embeddings[0];
 
       const chunks = await retrieveChunks(queryEmbedding, 8, 0.3);
+      
 
       if (chunks.length > 0) {
+        /* console.log(chunks); Observar los chunks que recibe */
         systemMessage = buildOrchestratorPrompt(chunks, userText);
       }
     } catch (err) {
