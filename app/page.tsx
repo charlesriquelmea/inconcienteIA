@@ -1,45 +1,3 @@
-/* 'use client';
-
-import { useChat } from '@ai-sdk/react';
-import { useState } from 'react';
-
-export default function Chat() {
-  const [input, setInput] = useState('');
-  const { messages, sendMessage } = useChat();
-
-  return (
-    <div className="flex flex-col w-full max-w-md py-24 mx-auto stretch">
-      {messages.map(message => (
-        <div key={message.id} className="whitespace-pre-wrap">
-          {message.role === 'user' ? 'User: ' : 'AI: '}
-          {message.parts.map((part, i) => {
-            switch (part.type) {
-              case 'text':
-                return <div key={`${message.id}-${i}`}>{part.text}</div>;
-            }
-          })}
-        </div>
-      ))}
-
-      <form
-        onSubmit={e => {
-          e.preventDefault();
-          sendMessage({ text: input });
-          setInput('');
-        }}
-      >
-        <input
-          className="fixed dark:bg-zinc-900 bottom-0 w-full max-w-md
-          p-2 mb-8 border border-zinc-300 dark:border-zinc-800 rounded shadow-xl"
-          value={input}
-          placeholder="Say something..."
-          onChange={e => setInput(e.currentTarget.value)}
-        />
-      </form>
-    </div>
-  );
-} */
-
 'use client';
 
 import { useChat } from '@ai-sdk/react';
@@ -174,9 +132,11 @@ export default function Chat() {
         </ScrollArea>
 
         {/* Input */}
-        <div className="shrink-0 border-t bg-background p-4">
-          <form onSubmit={handleSubmit} className="max-w-3xl mx-auto space-y-2">
-            <div className="relative flex items-end gap-2 rounded-xl border bg-background shadow-sm px-4 py-3 focus-within:ring-1 focus-within:ring-ring">
+        <div className="shrink-0 border-t bg-background p-4 fixed bottom-0 left-0 right-0">
+          <form onSubmit={handleSubmit} 
+          className="max-w-3xl mx-auto space-y-2">
+            <div className="relative flex items-end gap-2 rounded-xl 
+            border bg-background shadow-sm px-4 py-3 focus-within:ring-1 focus-within:ring-ring">
               <Textarea
                 ref={textareaRef}
                 value={input}
@@ -184,7 +144,8 @@ export default function Chat() {
                 onKeyDown={handleKeyDown}
                 placeholder="Envia un mensaje..."
                 rows={1}
-                className="flex-1 resize-none border-0 p-0 shadow-none focus-visible:ring-0 text-sm min-h-[24px] max-h-[200px] leading-6"
+                className="flex-1 resize-none border-0 p-0 shadow-none
+                focus-visible:ring-0 text-sm min-h-6 max-h-50 leading-6"
               />
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -218,7 +179,7 @@ function EmptyState() {
       <div className="size-12 rounded-full bg-foreground text-background flex items-center justify-center mb-4">
         <Sparkles className="size-5" />
       </div>
-      <h1 className="text-2xl font-semibold mb-2">¿Que temas personales quiere tratar hoy?</h1>
+      <h1 className="text-2xl font-semibold mb-2">¿Que temas personales quieres tratar hoy?</h1>
       <p className="text-sm text-muted-foreground mb-8">Estoy aqui para ayudar</p>
 
       <Separator className="mb-6 max-w-xs w-full" />
