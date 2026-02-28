@@ -135,7 +135,6 @@ return (
           <Bot className="size-5" />
           <span className="font-semibold text-sm">AI Chatbot</span>
           <Badge variant="secondary" className="text-xs">Beta</Badge>
-          <p className='text-sm text-muted-foreground'>Agente TOR-Prosperidad: by Podcast Jean Guillaume Salles</p>
         </div>
       </header>
 
