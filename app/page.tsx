@@ -135,6 +135,7 @@ return (
           <Bot className="size-5" />
           <span className="font-semibold text-sm">AI Chatbot</span>
           <Badge variant="secondary" className="text-xs">Beta</Badge>
+          <p className='text-sm text-muted-foreground'>Agente TOR-Prosperidad: by Podcast Jean Guillaume Salles</p>
         </div>
       </header>
 
@@ -244,6 +245,7 @@ function EmptyState() {
         <Sparkles className="size-5" />
       </div>
       <h1 className="text-2xl font-semibold mb-2">Agente TOR-Prosperidad: by Podcast Jean Guillaume Salles</h1>
+      <p className="text-sm text-muted-foreground mb-2">Acompañamiento terapéutico para detección de patrones inconscientes</p>
       <p className="text-sm text-muted-foreground mb-8">Estoy aqui para ayudar</p>
 
       <Separator className="mb-6 max-w-xs w-full" />
