@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Inconciente AI",
+  title: "Inconsciente AI",
   description: "TOR-Prosperidad",
 };
 
